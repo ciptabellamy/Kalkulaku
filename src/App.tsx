@@ -23,16 +23,21 @@ import FinancialHealth from "@/components/FinancialHealth";
 import { calculateLoan } from "@/lib/calc";
 import { formatNumber, formatRupiah, formatRupiahInput, parseRupiahInput } from "@/lib/format";
 import FaqSection from "@/components/FaqSection";
+import PageContent from "@/components/PageContent";
 import Footer from "@/components/Footer";
 import { trackEvent } from "@/lib/analytics";
 import { formatDateId, useMarketRates } from "@/lib/marketRates";
+import { pageForTab, tabFromPath } from "@/lib/routes";
+import { usePageMeta } from "@/lib/usePageMeta";
 import { TAB_CONFIGS, type CreditType } from "@/lib/tabs";
 
 const getConfig = (id: CreditType) => TAB_CONFIGS.find((tab) => tab.id === id) ?? TAB_CONFIGS[0];
 
 function App() {
-  const [activeType, setActiveType] = useState<CreditType>("kendaraan");
+  const [activeType, setActiveType] = useState<CreditType>(() => tabFromPath(window.location.pathname));
   const config = getConfig(activeType);
+  const page = pageForTab(activeType);
+  usePageMeta(page);
   const ConfigIcon = config.icon;
   const [price, setPrice] = useState(config.defaultPrice);
   const [downPayment, setDownPayment] = useState(config.defaultDP);
@@ -83,8 +88,10 @@ function App() {
     [price, effectiveDP, interestRate, tenorMonths, adminFee, insuranceFee, config.hasFloating, fixedMonths, floatingRate],
   );
 
-  const switchType = (type: CreditType) => {
+  const switchType = (type: CreditType, pushHistory = true) => {
     const next = getConfig(type);
+    const nextPath = pageForTab(type).path;
+    if (pushHistory && window.location.pathname !== nextPath) window.history.pushState({}, "", nextPath);
     trackEvent("select_tab", { tab: type });
     setActiveType(type);
     setPrice(next.defaultPrice);
@@ -98,6 +105,14 @@ function App() {
     setFloatingInput("");
     if (!next.allowFlat) setMethod("anuitas");
   };
+
+  // tombol Kembali/Maju browser mengikuti alamat halaman
+  useEffect(() => {
+    const onPopState = () => switchType(tabFromPath(window.location.pathname), false);
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [market]);
 
   const toggleMethod = () => setMethod((prev) => (prev === "flat" ? "anuitas" : "flat"));
 
@@ -131,8 +146,8 @@ function App() {
         {/* Hero */}
         <div className="mb-8 max-w-2xl sm:mb-10">
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-sky-600">Simulasi kredit online</p>
-          <h1 className="text-3xl font-bold leading-tight tracking-tight text-slate-950 sm:text-5xl">Kalkulaku – Kalkulator Simulasi Kredit Kendaraan Bermotor, Multiguna, KPR & Refinancing</h1>
-          <p className="mt-4 max-w-xl text-sm leading-6 text-slate-500 sm:text-base">Hitung estimasi angsuran bulanan, DP, bunga kredit kendaraan bermotor, multiguna, dan KPR, simulasi refinancing, serta analisis kesehatan finansial secara akurat tanpa ribet.</p>
+          <h1 className="text-3xl font-bold leading-tight tracking-tight text-slate-950 sm:text-5xl">{page.h1}</h1>
+          <p className="mt-4 max-w-xl text-sm leading-6 text-slate-500 sm:text-base">{page.intro}</p>
         </div>
 
         <TabBar active={activeType} onChange={switchType} />
@@ -337,6 +352,7 @@ function App() {
         </>
         )}
 
+        <PageContent page={page} onSelect={switchType} />
         <FaqSection />
       </main>
       <Footer />
