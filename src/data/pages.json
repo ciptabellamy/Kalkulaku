@@ -1,0 +1,176 @@
+{
+  "siteUrl": "https://kalkulaku.id",
+  "pages": [
+    {
+      "id": "kendaraan",
+      "path": "/",
+      "navLabel": "Kredit Kendaraan Bermotor",
+      "title": "Kalkulator Kredit Mobil & Motor: Simulasi Cicilan | Kalkulaku",
+      "description": "Hitung cicilan kredit mobil dan motor dengan DP, tenor, serta bunga flat atau efektif. Lihat total bunga dan jadwal angsuran, lalu unduh PDF. Gratis.",
+      "h1": "Kalkulator Kredit Kendaraan Bermotor",
+      "intro": "Hitung estimasi cicilan kredit mobil dan motor per bulan, lengkap dengan DP, bunga, tenor, biaya admin, dan jadwal angsuran. Bandingkan bunga flat dan efektif agar angka yang tampak kecil tidak menyesatkan.",
+      "sections": [
+        {
+          "heading": "Cara memakai kalkulator kredit kendaraan",
+          "paragraphs": [
+            "Isi harga kendaraan, persentase uang muka (DP), bunga per tahun, dan tenor. Kalkulator menghitung pokok pinjaman (harga dikurangi DP), lalu cicilan per bulan, total bunga, total pembayaran, dan jadwal angsuran per bulan.",
+            "Biaya admin dan asuransi diisi di bagian biaya tambahan. Keduanya dihitung sebagai biaya di muka bersama DP, sehingga Anda tahu berapa uang tunai yang perlu disiapkan di awal. Tombol konversi di kartu hasil membandingkan cicilan dengan metode anuitas dan flat."
+          ]
+        },
+        {
+          "heading": "Contoh perhitungan",
+          "paragraphs": [
+            "Untuk kendaraan seharga Rp150 juta dengan DP 20% (Rp30 juta), pokok pinjamannya Rp120 juta. Dengan bunga efektif 10% per tahun dan tenor 36 bulan, cicilannya sekitar Rp3,87 juta per bulan dan total bunganya sekitar Rp19,4 juta. Bila tenor diperpanjang menjadi 60 bulan, cicilan turun ke sekitar Rp2,55 juta, tetapi total bunga naik menjadi sekitar Rp33 juta.",
+            "Pelajarannya: cicilan yang lebih ringan sering berarti total biaya yang lebih besar. Bandingkan total pembayaran, bukan hanya angsuran bulanan."
+          ]
+        },
+        {
+          "heading": "Bunga flat atau efektif pada kredit kendaraan?",
+          "paragraphs": [
+            "Banyak penawaran kredit kendaraan memakai bunga flat karena angkanya terlihat kecil. Padahal bunga flat dihitung dari pokok awal sepanjang tenor, sehingga bunga efektifnya jauh lebih tinggi. Pada tenor 3 sampai 5 tahun, bunga efektif setara biasanya sekitar 1,8 sampai 1,9 kali angka flat. Misalnya, flat 3,5% selama 4 tahun setara dengan bunga efektif sekitar 6,6% per tahun.",
+            "Untuk membandingkan dua penawaran, ubah keduanya ke ukuran yang sama, yaitu bunga efektif, atau bandingkan total pembayarannya. Tab Simulasi Refinancing juga menampilkan bunga efektif setara dari pinjaman berbunga flat."
+          ]
+        },
+        {
+          "heading": "Hal yang memengaruhi besar cicilan",
+          "paragraphs": [
+            "DP yang lebih besar mengecilkan pokok pinjaman dan cicilan. Tenor yang lebih panjang menurunkan cicilan tetapi menambah total bunga. Bunga yang lebih rendah menurunkan keduanya. Biaya di muka seperti admin, provisi, asuransi, dan fidusia tidak masuk ke cicilan, tetapi menambah uang yang harus disiapkan di awal."
+          ]
+        },
+        {
+          "heading": "Tips sebelum mengajukan kredit kendaraan",
+          "paragraphs": [
+            "Minta tabel angsuran resmi dan rincian semua biaya sebelum menandatangani perjanjian. Tanyakan aturan dan biaya pelunasan dipercepat. Usahakan total cicilan tidak melebihi sekitar 30% penghasilan bersih bulanan. Hasil kalkulator ini adalah estimasi dan bisa berbeda dari angka lembaga pembiayaan."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multiguna",
+      "path": "/kredit-multiguna/",
+      "navLabel": "Kredit Multiguna",
+      "title": "Kalkulator Kredit Multiguna: Simulasi Cicilan Pinjaman | Kalkulaku",
+      "description": "Hitung cicilan kredit multiguna tanpa DP: jumlah pinjaman, tenor, bunga flat atau efektif, serta biaya admin dan provisi. Gratis, tanpa daftar.",
+      "h1": "Kalkulator Kredit Multiguna",
+      "intro": "Kredit multiguna dicairkan sekaligus tanpa uang muka, sehingga yang paling menentukan adalah bunga efektif dan biaya di muka. Isi jumlah pinjaman dan tenor untuk melihat cicilan, total bunga, dan jadwal angsuran.",
+      "sections": [
+        {
+          "heading": "Apa itu kredit multiguna",
+          "paragraphs": [
+            "Kredit multiguna adalah pinjaman dengan dana yang bebas dipakai, misalnya untuk renovasi, pendidikan, atau kebutuhan lain. Bentuknya bisa pinjaman dengan jaminan seperti BPKB kendaraan atau sertifikat, maupun tanpa agunan. Ketentuan, bunga, dan biayanya berbeda antar lembaga, jadi bandingkan penawaran secara menyeluruh."
+          ]
+        },
+        {
+          "heading": "Cara memakai kalkulator",
+          "paragraphs": [
+            "Isi jumlah pinjaman, bunga per tahun, tenor, dan biaya admin atau provisi. Karena tidak ada uang muka, kolom DP tidak ditampilkan. Biaya admin dan asuransi dihitung sebagai biaya di muka, dan tombol konversi membandingkan cicilan dengan metode flat dan anuitas."
+          ]
+        },
+        {
+          "heading": "Contoh: bunga per bulan yang tampak kecil",
+          "paragraphs": [
+            "Sebagian penawaran multiguna menyebut bunga per bulan, misalnya 1% flat per bulan. Itu sama dengan 12% flat per tahun. Untuk pinjaman Rp50 juta selama 36 bulan, cicilannya sekitar Rp1,89 juta per bulan dan total bunganya Rp18 juta. Bunga efektif setaranya sekitar 21% per tahun.",
+            "Karena itu, pastikan dulu apakah bunga yang ditawarkan flat atau efektif. Lalu ubah bunga per bulan menjadi per tahun (kalikan 12) dan bandingkan sebagai bunga efektif sebelum memutuskan."
+          ]
+        },
+        {
+          "heading": "Biaya yang sering terlewat",
+          "paragraphs": [
+            "Selain bunga, perhatikan biaya admin atau provisi, asuransi, biaya fidusia untuk pinjaman berjaminan, serta denda keterlambatan. Sebagian biaya dipotong dari dana yang cair, sehingga uang yang Anda terima lebih kecil daripada jumlah pinjaman. Kalkulator ini menampilkannya sebagai biaya di muka agar terlihat jelas."
+          ]
+        },
+        {
+          "heading": "Tips sebelum mengambil kredit multiguna",
+          "paragraphs": [
+            "Pinjam sesuai kebutuhan, tanyakan pinalti pelunasan dipercepat, dan pertimbangkan refinancing bila bunga pasar turun atau Anda menemukan penawaran yang lebih murah. Total cicilan sebaiknya tidak melebihi sekitar 30% penghasilan bersih bulanan."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kpr",
+      "path": "/kredit-kpr/",
+      "navLabel": "Kredit KPR",
+      "title": "Kalkulator KPR: Simulasi Cicilan Fixed dan Floating | Kalkulaku",
+      "description": "Hitung cicilan KPR dengan masa bunga fixed lalu floating. Atur DP, tenor, dan bunga untuk melihat cicilan sebelum dan sesudah masa fixed. Gratis.",
+      "h1": "Kalkulator KPR dengan Bunga Fixed dan Floating",
+      "intro": "Cicilan KPR tidak selalu sama sepanjang tenor. Banyak bank menawarkan bunga fixed di tahun-tahun awal, lalu beralih ke bunga floating. Kalkulator ini menunjukkan cicilan di kedua masa itu dan sisa pokok saat peralihan.",
+      "sections": [
+        {
+          "heading": "Bunga fixed dan floating pada KPR",
+          "paragraphs": [
+            "Bunga fixed tetap selama periode tertentu, umumnya 1 sampai 5 tahun pertama, sehingga cicilan stabil. Setelah itu bunga beralih ke floating yang mengikuti suku bunga pasar dan kebijakan bank, sehingga cicilan bisa naik atau turun. Bunga di masa fixed sering lebih rendah daripada bunga floating, jadi cicilan setelah masa fixed berpotensi naik."
+          ]
+        },
+        {
+          "heading": "Cara memakai kalkulator KPR",
+          "paragraphs": [
+            "Isi harga properti, DP, bunga fixed, lama masa fixed, dan tenor. Bunga floating bersifat opsional. Bila dikosongkan, kalkulator memakai estimasi berupa BI-Rate terbaru ditambah spread tertentu, dan dasar estimasinya ditampilkan di bawah kolom. Hasilnya berupa cicilan masa fixed, perkiraan cicilan setelah masa fixed, dan sisa pokok saat masa fixed berakhir."
+          ]
+        },
+        {
+          "heading": "Contoh: cicilan bisa naik setelah masa fixed",
+          "paragraphs": [
+            "Untuk rumah Rp700 juta dengan DP 20%, pokok pinjamannya Rp560 juta dengan tenor 20 tahun. Dengan bunga fixed 5% selama 3 tahun, cicilannya sekitar Rp3,70 juta per bulan. Bila setelah itu bunga floating menjadi 12% per tahun, cicilan untuk 17 tahun sisanya menjadi sekitar Rp5,84 juta per bulan, dengan sisa pokok sekitar Rp507 juta saat peralihan. Ini hanya ilustrasi. Bunga floating sebenarnya ditetapkan bank dan bisa berbeda.",
+            "Karena itu, perkiraan penghasilan minimal pada kalkulator ini memakai cicilan tertinggi, agar Anda siap menghadapi kenaikan cicilan."
+          ]
+        },
+        {
+          "heading": "Yang perlu ditanyakan ke bank",
+          "paragraphs": [
+            "Tanyakan lama masa fixed, cara menentukan bunga floating (acuan dan spread), biaya provisi dan administrasi, asuransi, serta pinalti pelunasan atau take over. Bandingkan juga total biaya, bukan hanya bunga di masa fixed."
+          ]
+        },
+        {
+          "heading": "Tips sebelum mengajukan KPR",
+          "paragraphs": [
+            "Siapkan dana cadangan untuk kenaikan cicilan setelah masa fixed, usahakan cicilan tertinggi tidak melebihi sekitar 30% penghasilan bersih, dan pertimbangkan simulasi refinancing atau take over bila ada penawaran bunga yang jauh lebih rendah."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refinancing",
+      "path": "/simulasi-refinancing/",
+      "navLabel": "Simulasi Refinancing",
+      "title": "Simulasi Refinancing Kredit: Hemat atau Tidak? | Kalkulaku",
+      "description": "Bandingkan pinjaman lama dan baru: pinalti, selisih bunga flat vs efektif, angsuran, dan total bunga. Cek refinancing menguntungkan atau tidak.",
+      "h1": "Simulasi Refinancing Kredit",
+      "intro": "Bunga baru yang lebih rendah belum tentu membuat refinancing menguntungkan. Kalkulator ini menghitung semua biaya pelunasan dan membandingkan pinjaman lama dengan pinjaman baru secara berdampingan.",
+      "sections": [
+        {
+          "heading": "Apa itu refinancing",
+          "paragraphs": [
+            "Refinancing adalah melunasi sisa pinjaman lama dengan pinjaman baru, di lembaga yang sama maupun berbeda, untuk mendapatkan bunga, angsuran, atau tenor yang lebih baik. Tujuannya biasanya menurunkan angsuran atau mengurangi total bunga hingga jatuh tempo."
+          ]
+        },
+        {
+          "heading": "Biaya yang harus dihitung",
+          "paragraphs": [
+            "Ada tiga biaya utama: pinalti pelunasan (kalkulator memakai persen dari sisa pokok), selisih bunga flat dan efektif pada pinjaman lama, serta biaya admin atau provisi pinjaman baru.",
+            "Pada pinjaman berbunga flat, bunga dibebankan merata, padahal sisa pokok yang sebenarnya lebih tinggi daripada hitungan lurus, sehingga pelunasan lebih awal biasanya menimbulkan selisih. Kalkulator memperkirakannya dari bunga efektif setara, dan Anda bisa menggantinya bila lembaga menyebut angkanya."
+          ]
+        },
+        {
+          "heading": "Cara membaca hasilnya",
+          "paragraphs": [
+            "Bandingkan bunga efektif setara agar bunga flat dan efektif bisa dibandingkan langsung. Perhatikan angsuran efektif setelah biaya dihitung, total bunga sisa, dan total pembayaran sisa termasuk semua biaya. Selisih total pembayaran adalah ukuran yang paling adil. Bila biaya dibayar tunai, titik impas menunjukkan berapa bulan hingga biaya itu tertutup oleh penghematan angsuran."
+          ]
+        },
+        {
+          "heading": "Contoh: tenor panjang bisa menjebak",
+          "paragraphs": [
+            "Pinjaman Rp100 juta, tenor 48 bulan, bunga flat 9% (setara efektif sekitar 16%), sudah dibayar 12 kali. Sisa pokoknya Rp75 juta, selisih bunga sekitar Rp5,6 juta, dan pinalti 2% sekitar Rp1,5 juta, sehingga total pelunasan sekitar Rp82,1 juta. Dengan pinjaman baru berbunga efektif 11% selama 36 bulan dan biaya admin Rp500 ribu yang ditambahkan ke pinjaman, angsuran turun dari sekitar Rp2,83 juta menjadi Rp2,70 juta, dengan estimasi penghematan bersih sekitar Rp4,6 juta.",
+            "Bila tenor baru diperpanjang menjadi 60 bulan, angsuran turun ke sekitar Rp1,80 juta, tetapi total pembayaran justru lebih besar sekitar Rp5,8 juta dibanding melanjutkan pinjaman lama. Angsuran yang lebih ringan tidak selalu berarti lebih hemat."
+          ]
+        },
+        {
+          "heading": "Kapan refinancing masuk akal",
+          "paragraphs": [
+            "Biasanya masuk akal bila bunga efektif setara turun cukup jauh, sisa tenor masih panjang, dan biaya relatif kecil dibanding penghematan. Hati-hati bila sisa pokok sudah kecil atau tenor baru jauh lebih panjang. Hasil ini estimasi, jadi minta rincian pelunasan resmi dari lembaga lama dan penawaran tertulis dari lembaga baru."
+          ]
+        }
+      ]
+    }
+  ]
+}
