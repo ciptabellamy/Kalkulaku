@@ -24,10 +24,14 @@ import { calculateLoan } from "@/lib/calc";
 import { formatNumber, formatRupiah, formatRupiahInput, parseRupiahInput } from "@/lib/format";
 import FaqSection from "@/components/FaqSection";
 import PageContent from "@/components/PageContent";
+import PresetNote from "@/components/PresetNote";
+import RateConverter from "@/components/RateConverter";
 import Footer from "@/components/Footer";
 import { trackEvent } from "@/lib/analytics";
 import { formatDateId, useMarketRates } from "@/lib/marketRates";
-import { pageForTab, tabFromPath } from "@/lib/routes";
+import { effectiveToFlat, flatToEffective } from "@/lib/rates";
+import { pageForTab, SITE_ORIGIN, tabFromPath } from "@/lib/routes";
+import { buildCalcQuery, buildShareUrl, parseCalcParams } from "@/lib/urlState";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { TAB_CONFIGS, type CreditType } from "@/lib/tabs";
 
@@ -39,26 +43,32 @@ function App() {
   const page = pageForTab(activeType);
   usePageMeta(page);
   const ConfigIcon = config.icon;
-  const [price, setPrice] = useState(config.defaultPrice);
-  const [downPayment, setDownPayment] = useState(config.defaultDP);
-  const [interestRate, setInterestRate] = useState(config.defaultRate);
-  const [tenorMonths, setTenorMonths] = useState(config.defaultTenorMonths);
-  const [adminFee, setAdminFee] = useState(config.defaultAdminFee);
-  const [insuranceFee, setInsuranceFee] = useState(config.defaultInsuranceFee);
-  const [method, setMethod] = useState<"flat" | "anuitas">("anuitas");
-  const [showFees, setShowFees] = useState(false);
-  const [rateEdited, setRateEdited] = useState(false);
+  // tautan skenario (?harga=...&bunga=...) mengisi kalkulator saat halaman dibuka
+  const [initialParams] = useState(() => parseCalcParams(window.location.search, getConfig(tabFromPath(window.location.pathname))));
+  const [price, setPrice] = useState(initialParams.price ?? config.defaultPrice);
+  const [downPayment, setDownPayment] = useState(initialParams.downPayment ?? config.defaultDP);
+  const [interestRate, setInterestRate] = useState(initialParams.interestRate ?? config.defaultRate);
+  const [tenorMonths, setTenorMonths] = useState(initialParams.tenorMonths ?? config.defaultTenorMonths);
+  const [adminFee, setAdminFee] = useState(initialParams.adminFee ?? config.defaultAdminFee);
+  const [insuranceFee, setInsuranceFee] = useState(initialParams.insuranceFee ?? config.defaultInsuranceFee);
+  const [method, setMethod] = useState<"flat" | "anuitas">(initialParams.method ?? "anuitas");
+  const [showFees, setShowFees] = useState(initialParams.adminFee !== undefined || initialParams.insuranceFee !== undefined);
+  const [rateEdited, setRateEdited] = useState(initialParams.interestRate !== undefined);
+  const [showPresetNote, setShowPresetNote] = useState(Object.keys(initialParams).length > 0);
   const market = useMarketRates();
-  const [fixedYears, setFixedYears] = useState(config.defaultFixedYears);
-  const [floatingInput, setFloatingInput] = useState("");
+  const marketRateFor = (type: CreditType) =>
+    type === "kendaraan" || type === "multiguna" || type === "kpr" ? market.rates[type] : null;
+  const [fixedYears, setFixedYears] = useState(initialParams.fixedYears ?? config.defaultFixedYears);
+  const [floatingInput, setFloatingInput] = useState(initialParams.floatingRate !== undefined ? String(initialParams.floatingRate) : "");
 
   useEffect(() => {
-    if (rateEdited || activeType === "refinancing") return;
-    setInterestRate(market.rates[activeType].average);
+    const current = marketRateFor(activeType);
+    if (rateEdited || !current) return;
+    setInterestRate(current.average);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [market]);
 
-  const marketRate = activeType === "refinancing" ? null : market.rates[activeType];
+  const marketRate = marketRateFor(activeType);
 
   const effectiveDP = config.hasDownPayment ? downPayment : 0;
 
@@ -93,10 +103,11 @@ function App() {
     const nextPath = pageForTab(type).path;
     if (pushHistory && window.location.pathname !== nextPath) window.history.pushState({}, "", nextPath);
     trackEvent("select_tab", { tab: type });
+    setShowPresetNote(false);
     setActiveType(type);
     setPrice(next.defaultPrice);
     setDownPayment(next.defaultDP);
-    setInterestRate(type === "refinancing" ? next.defaultRate : market.rates[type].average);
+    setInterestRate(marketRateFor(type)?.average ?? next.defaultRate);
     setRateEdited(false);
     setTenorMonths(next.defaultTenorMonths);
     setAdminFee(next.defaultAdminFee);
@@ -113,6 +124,22 @@ function App() {
     return () => window.removeEventListener("popstate", onPopState);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [market]);
+
+  // tautan hasil untuk dibagikan lewat WhatsApp
+  const shareUrl = useMemo(
+    () =>
+      buildShareUrl(
+        SITE_ORIGIN,
+        page.path,
+        buildCalcQuery({ config, price, downPayment: effectiveDP, interestRate, tenorMonths, adminFee, insuranceFee, method, fixedYears, floatingInput }),
+      ),
+    [config, page.path, price, effectiveDP, interestRate, tenorMonths, adminFee, insuranceFee, method, fixedYears, floatingInput],
+  );
+
+  useEffect(() => {
+    if (marketRateFor(activeType) && Object.keys(initialParams).length > 0) trackEvent("preset_loaded", { tab: activeType });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const toggleMethod = () => setMethod((prev) => (prev === "flat" ? "anuitas" : "flat"));
 
@@ -156,8 +183,13 @@ function App() {
           <div className="mt-5">
             <RefinanceCalculator config={config} />
           </div>
+        ) : activeType === "konversi" ? (
+          <div className="mt-5">
+            <RateConverter config={config} />
+          </div>
         ) : (
         <>
+        {showPresetNote && <PresetNote />}
         <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(380px,0.9fr)] lg:gap-7">
           {/* 2. Form Input */}
           <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-200/50 sm:p-7">
@@ -230,6 +262,13 @@ function App() {
                         Kisaran {formatNumber(marketRate.low, 1)}–{formatNumber(marketRate.high, 1)}% · {marketRate.basis} · estimasi per {formatDateId(market.updatedAt)}
                       </p>
                     </>
+                  )}
+                  {config.allowFlat && interestRate > 0 && (
+                    <p className="mt-1 text-[11px] leading-4 text-slate-400">
+                      {method === "anuitas"
+                        ? `Bunga efektif ${formatNumber(interestRate, 1)}% setara flat ±${formatNumber(effectiveToFlat(interestRate, tenorMonths), 1)}% untuk tenor ${tenorMonths} bulan`
+                        : `Bunga flat ${formatNumber(interestRate, 1)}% setara efektif ±${formatNumber(flatToEffective(interestRate, tenorMonths), 1)}% untuk tenor ${tenorMonths} bulan`}
+                    </p>
                   )}
                 </Field>
               </div>
@@ -342,7 +381,7 @@ function App() {
           </section>
 
           {/* 3. Result Card */}
-          <ResultCard result={result} config={config} method={method} onToggleMethod={toggleMethod} price={price} downPaymentPercent={effectiveDP} interestRate={interestRate} tenorMonths={tenorMonths} adminFee={adminFee} insuranceFee={insuranceFee} floatingSource={floatingSource} />
+          <ResultCard result={result} config={config} method={method} onToggleMethod={toggleMethod} price={price} downPaymentPercent={effectiveDP} interestRate={interestRate} tenorMonths={tenorMonths} adminFee={adminFee} insuranceFee={insuranceFee} floatingSource={floatingSource} shareUrl={shareUrl} />
         </div>
 
         {/* 4. Financial Health Education Section */}
