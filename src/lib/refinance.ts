@@ -1,4 +1,5 @@
 import { annuityPayment } from "@/lib/calc";
+import { solveMonthlyRate } from "@/lib/rates";
 import { formatNumber, formatRupiah } from "@/lib/format";
 
 export type InterestType = "flat" | "efektif";
@@ -70,20 +71,6 @@ const annuityBalance = (principal: number, monthlyRate: number, payment: number,
   if (monthlyRate === 0) return Math.max(0, principal - (principal / n) * k);
   const f = Math.pow(1 + monthlyRate, k);
   return Math.max(0, principal * f - (payment * (f - 1)) / monthlyRate);
-};
-
-// Bunga bulanan setara efektif (IRR) dari pinjaman dengan cicilan tetap
-const solveMonthlyRate = (principal: number, payment: number, months: number): number => {
-  if (months <= 0 || principal <= 0 || payment * months <= principal) return 0;
-  let lo = 0;
-  let hi = 1;
-  for (let i = 0; i < 200; i++) {
-    const mid = (lo + hi) / 2;
-    const pv = (payment * (1 - Math.pow(1 + mid, -months))) / mid;
-    if (pv > principal) lo = mid;
-    else hi = mid;
-  }
-  return (lo + hi) / 2;
 };
 
 // Nilai kini cicilan tetap yang tersisa
