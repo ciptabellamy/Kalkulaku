@@ -1,10 +1,14 @@
-import { useMemo, useState, type ReactNode } from "react";
-import { AlertTriangle, Check, Copy, Info } from "lucide-react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { AlertTriangle, Check, Copy, Info, Share2 } from "lucide-react";
 import Field from "@/components/Field";
+import PresetNote from "@/components/PresetNote";
+import Segmented from "@/components/Segmented";
 import { trackEvent } from "@/lib/analytics";
 import { formatNumber, formatRupiah, formatRupiahInput, parseRupiahInput } from "@/lib/format";
 import { buildRefinanceCopyText, calculateRefinance, type InterestType } from "@/lib/refinance";
+import { pageForTab, SITE_ORIGIN } from "@/lib/routes";
 import { SITE_NAME, SITE_URL } from "@/lib/summary";
+import { buildRefiQuery, buildShareUrl, parseRefiParams } from "@/lib/urlState";
 import type { TabConfig } from "@/lib/tabs";
 
 const LOAN_KINDS = [
@@ -22,59 +26,31 @@ const inputWideCls = `${inputBase} pr-[4.5rem]`;
 
 const typeLabel = (t: InterestType) => (t === "flat" ? "Flat" : "Efektif");
 
-interface SegmentedProps<T extends string> {
-  value: T;
-  options: { value: T; label: string }[];
-  onChange: (value: T) => void;
-  activeText: string;
-}
-
-function Segmented<T extends string>({ value, options, onChange, activeText }: SegmentedProps<T>) {
-  return (
-    <div className="flex gap-1.5 rounded-xl bg-slate-100 p-1">
-      {options.map((option) => {
-        const active = option.value === value;
-        return (
-          <button
-            key={option.value}
-            type="button"
-            aria-pressed={active}
-            onClick={() => onChange(option.value)}
-            className={[
-              "flex-1 rounded-lg px-3 py-2.5 text-sm font-semibold transition-all",
-              active ? `bg-white shadow-sm ${activeText}` : "text-slate-500 hover:text-slate-700",
-            ].join(" ")}
-          >
-            {option.label}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
 interface RefinanceCalculatorProps {
   config: TabConfig;
 }
 
 export default function RefinanceCalculator({ config }: RefinanceCalculatorProps) {
+  // tautan skenario (?pokok=...&bunga=...) mengisi formulir saat halaman dibuka
+  const [initial] = useState(() => parseRefiParams(window.location.search));
+
   // Pinjaman lama
-  const [kind, setKind] = useState<LoanKind>("kendaraan");
-  const [originalPrincipal, setOriginalPrincipal] = useState(100000000);
-  const [originalTenor, setOriginalTenor] = useState(48);
-  const [oldType, setOldType] = useState<InterestType>("flat");
-  const [oldRate, setOldRate] = useState(9);
-  const [penaltyPercent, setPenaltyPercent] = useState(2);
-  const [paidInstallments, setPaidInstallments] = useState(12);
-  const [currentBalance, setCurrentBalance] = useState(0);
-  const [differentialInput, setDifferentialInput] = useState("");
+  const [kind, setKind] = useState<LoanKind>(initial.kind ?? "kendaraan");
+  const [originalPrincipal, setOriginalPrincipal] = useState(initial.originalPrincipal ?? 100000000);
+  const [originalTenor, setOriginalTenor] = useState(initial.originalTenor ?? 48);
+  const [oldType, setOldType] = useState<InterestType>(initial.oldType ?? (initial.kind === "kpr" ? "efektif" : "flat"));
+  const [oldRate, setOldRate] = useState(initial.oldRate ?? 9);
+  const [penaltyPercent, setPenaltyPercent] = useState(initial.penaltyPercent ?? 2);
+  const [paidInstallments, setPaidInstallments] = useState(initial.paidInstallments ?? 12);
+  const [currentBalance, setCurrentBalance] = useState(initial.currentBalance ?? 0);
+  const [differentialInput, setDifferentialInput] = useState(initial.differentialInput ?? "");
 
   // Pinjaman baru
-  const [newType, setNewType] = useState<InterestType>("efektif");
-  const [newRate, setNewRate] = useState(11);
-  const [newTenorInput, setNewTenorInput] = useState("");
-  const [newAdminFee, setNewAdminFee] = useState(500000);
-  const [financeCosts, setFinanceCosts] = useState(true);
+  const [newType, setNewType] = useState<InterestType>(initial.newType ?? "efektif");
+  const [newRate, setNewRate] = useState(initial.newRate ?? 11);
+  const [newTenorInput, setNewTenorInput] = useState(initial.newTenorInput ?? "");
+  const [newAdminFee, setNewAdminFee] = useState(initial.newAdminFee ?? 500000);
+  const [financeCosts, setFinanceCosts] = useState(initial.financeCosts ?? true);
 
   const [copied, setCopied] = useState(false);
 
@@ -110,6 +86,27 @@ export default function RefinanceCalculator({ config }: RefinanceCalculatorProps
     if (found) setOldType(found.defaultType);
   };
 
+  useEffect(() => {
+    if (Object.keys(initial).length > 0) trackEvent("preset_loaded", { tab: "refinancing" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const shareUrl = buildShareUrl(
+    SITE_ORIGIN,
+    pageForTab("refinancing").path,
+    buildRefiQuery({ kind, originalPrincipal, originalTenor, oldType, oldRate, penaltyPercent, paidInstallments, currentBalance, differentialInput, newType, newRate, newTenorInput, newAdminFee, financeCosts }),
+  );
+
+  const handleShare = () => {
+    trackEvent("share_whatsapp", { tab: "refinancing" });
+    const verdict =
+      result.totalSaving >= 0
+        ? `estimasi hemat sekitar ${formatRupiah(result.totalSaving)}`
+        : `estimasi justru lebih mahal sekitar ${formatRupiah(-result.totalSaving)}`;
+    const text = `Simulasi refinancing di Kalkulaku: angsuran ${formatRupiah(result.oldMonthly)} menjadi ${formatRupiah(result.newMonthly)} per bulan, ${verdict} setelah semua biaya. Coba dengan angka Anda: ${shareUrl}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+  };
+
   const handleCopy = () => {
     const text = buildRefinanceCopyText(input, result, kindLabel, SITE_NAME, SITE_URL);
     trackEvent("copy_summary", { tab: "refinancing" });
@@ -121,6 +118,7 @@ export default function RefinanceCalculator({ config }: RefinanceCalculatorProps
 
   return (
     <div className="space-y-5 lg:space-y-7">
+      {Object.keys(initial).length > 0 && <PresetNote />}
       <div className="grid items-start gap-5 lg:grid-cols-2 lg:gap-7">
         {/* ── Pinjaman lama ── */}
         <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-200/50 sm:p-7">
@@ -490,6 +488,14 @@ export default function RefinanceCalculator({ config }: RefinanceCalculatorProps
                 Hasil simulasi merupakan estimasi. Pinalti dihitung dari sisa pokok. Selisih bunga flat vs efektif diperkirakan dari bunga efektif setara, dan cara hitung tiap lembaga bisa berbeda. Minta rincian pelunasan resmi dari lembaga pembiayaan lama sebelum memutuskan.
               </p>
             </div>
+
+            <button
+              onClick={handleShare}
+              className="group flex w-full items-center justify-center gap-2.5 rounded-xl bg-emerald-600 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-200 transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-500 active:translate-y-0 sm:w-auto sm:px-8"
+            >
+              <Share2 className="h-4 w-4 transition-transform group-hover:scale-110" />
+              Bagikan ke WhatsApp
+            </button>
 
             <button
               onClick={handleCopy}
