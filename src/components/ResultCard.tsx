@@ -10,6 +10,7 @@ import {
   ArrowDown,
   Wallet,
   ShieldCheck,
+  Share2,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { formatNumber, formatRupiah } from "@/lib/format";
@@ -35,9 +36,10 @@ interface ResultCardProps {
   adminFee: number;
   insuranceFee: number;
   floatingSource?: string;
+  shareUrl: string;
 }
 
-export default function ResultCard({ result, config, method, onToggleMethod, price, downPaymentPercent, interestRate, tenorMonths, adminFee, insuranceFee, floatingSource }: ResultCardProps) {
+export default function ResultCard({ result, config, method, onToggleMethod, price, downPaymentPercent, interestRate, tenorMonths, adminFee, insuranceFee, floatingSource, shareUrl }: ResultCardProps) {
   const [copied, setCopied] = useState(false);
   const [pdfLoading, setPdfLoading] = useState(false);
   const isAnuitas = method === "anuitas";
@@ -57,6 +59,13 @@ export default function ResultCard({ result, config, method, onToggleMethod, pri
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     });
+  };
+
+  const handleShareWhatsApp = () => {
+    trackEvent("share_whatsapp", { tab: config.id });
+    const afterFixed = result.floating ? `, lalu naik jadi sekitar ${formatRupiah(result.floating.monthlyAfterFixed)} setelah masa fixed` : "";
+    const text = `Simulasi ${config.label} di Kalkulaku: cicilan sekitar ${formatRupiah(primaryMonthly)} per bulan${afterFixed}. Coba hitung dengan angka Anda sendiri: ${shareUrl}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
   };
 
   // Library PDF cukup besar, jadi baru dimuat saat tombol ditekan
@@ -174,6 +183,13 @@ export default function ResultCard({ result, config, method, onToggleMethod, pri
 
         {/* Action Buttons */}
         <div className="px-5 py-5 sm:px-7">
+          <button
+            onClick={handleShareWhatsApp}
+            className="group mb-3 flex w-full items-center justify-center gap-2.5 rounded-xl bg-emerald-600 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-200 transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-500 active:translate-y-0"
+          >
+            <Share2 className="h-4 w-4 transition-transform group-hover:scale-110" />
+            Bagikan ke WhatsApp
+          </button>
           <div className="flex flex-col gap-3 sm:flex-row">
             <button
               onClick={handleDownloadPDF}
