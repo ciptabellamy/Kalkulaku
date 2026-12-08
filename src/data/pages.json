@@ -171,6 +171,48 @@
           ]
         }
       ]
+    },
+    {
+      "id": "konversi",
+      "path": "/konversi-bunga-flat-efektif/",
+      "navLabel": "Konversi Bunga Flat ke Efektif",
+      "title": "Konversi Bunga Flat ke Efektif: Kalkulator Bunga Setara | Kalkulaku",
+      "description": "Ubah bunga flat ke bunga efektif setara, atau sebaliknya, sesuai tenor. Bandingkan penawaran kredit dengan ukuran yang sama. Gratis, tanpa daftar.",
+      "h1": "Kalkulator Konversi Bunga Flat ke Efektif",
+      "intro": "Bunga flat dan bunga efektif tidak bisa dibandingkan langsung. Masukkan bunga dan tenor, lalu lihat bunga setaranya, cicilan, dan selisih total bunga dalam rupiah.",
+      "sections": [
+        {
+          "heading": "Mengapa bunga flat dan efektif berbeda",
+          "paragraphs": [
+            "Bunga flat dihitung dari pokok awal sepanjang tenor, sedangkan bunga efektif dihitung dari sisa pokok yang terus menurun. Karena pokok yang tersisa mengecil setiap bulan, angka flat yang sama membebani Anda jauh lebih besar daripada angka efektif yang sama. Itu sebabnya penawaran flat tampak murah di iklan."
+          ]
+        },
+        {
+          "heading": "Contoh: flat 9% selama 4 tahun",
+          "paragraphs": [
+            "Untuk pinjaman Rp100 juta selama 48 bulan, bunga flat 9% menghasilkan cicilan Rp2.833.333 per bulan dan total bunga Rp36 juta. Bunga efektif setaranya sekitar 16% per tahun. Bila angka 9% yang sama adalah bunga efektif, total bunganya hanya sekitar Rp19,4 juta, sehingga selisihnya sekitar Rp16,6 juta."
+          ]
+        },
+        {
+          "heading": "Bunga efektif setara pada berbagai tenor",
+          "paragraphs": [
+            "Untuk bunga flat 9%, bunga efektif setara berada di kisaran 15,7% sampai 16,4% pada tenor 1 sampai 5 tahun. Secara umum, angka efektifnya sekitar 1,8 sampai 1,9 kali angka flat. Misalnya, flat 3,5% selama 4 tahun setara dengan bunga efektif sekitar 6,6% per tahun."
+          ]
+        },
+        {
+          "heading": "Rumus yang dipakai",
+          "paragraphs": [
+            "Cicilan flat = (pokok + pokok × bunga flat × lama pinjaman dalam tahun) ÷ jumlah bulan. Bunga efektif setara dicari dengan menyelesaikan bunga bulanan yang membuat cicilan anuitas sama dengan cicilan flat itu, lewat perhitungan numerik.",
+            "Arah sebaliknya memakai rumus langsung: bunga flat setara = 12 × (cicilan × jumlah bulan − pokok) ÷ (pokok × jumlah bulan). Contohnya, bunga efektif 12% selama 48 bulan setara dengan bunga flat sekitar 6,6% per tahun."
+          ]
+        },
+        {
+          "heading": "Cara memakai hasil konversi",
+          "paragraphs": [
+            "Saat membandingkan dua penawaran, ubah keduanya ke bunga efektif atau bandingkan total pembayarannya. Bunga yang disebut per bulan, misalnya 1% per bulan, dikalikan 12 dulu untuk mendapat angka per tahun. Hasil konversi belum memperhitungkan biaya admin, provisi, atau asuransi, jadi tetap bandingkan total biayanya. Untuk menghitung dampaknya pada pinjaman yang sudah berjalan, gunakan Simulasi Refinancing."
+          ]
+        }
+      ]
     }
   ]
 }
