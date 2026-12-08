@@ -1,6 +1,6 @@
-import { Car, Wallet, Home, RefreshCw, type LucideIcon } from "lucide-react";
+import { ArrowLeftRight, Car, Wallet, Home, RefreshCw, type LucideIcon } from "lucide-react";
 
-export type CreditType = "kendaraan" | "multiguna" | "kpr" | "refinancing";
+export type CreditType = "kendaraan" | "multiguna" | "kpr" | "refinancing" | "konversi";
 
 // Asumsi spread KPR floating di atas BI-Rate (dalam persen)
 export const KPR_FLOATING_SPREAD = 6.25;
@@ -171,5 +171,34 @@ export const TAB_CONFIGS: TabConfig[] = [
     accentSoft: "bg-emerald-50",
     accentSoftText: "text-emerald-700",
     accentBorder: "border-emerald-200",
+  },
+  {
+    id: "konversi",
+    label: "Konversi Bunga",
+    shortLabel: "Konversi",
+    allowFlat: true,
+    hasFloating: false,
+    rateLabel: "Suku bunga per tahun",
+    defaultFixedYears: 0,
+    icon: ArrowLeftRight,
+    hasDownPayment: false,
+    priceLabel: "Pokok Pinjaman",
+    pricePlaceholder: "Contoh: 100.000.000",
+    adminFeeLabel: "Biaya Admin",
+    upfrontLabel: "Total Biaya",
+    defaultPrice: 0,
+    defaultDP: 0,
+    defaultRate: 0,
+    defaultTenorMonths: 12,
+    defaultAdminFee: 0,
+    defaultInsuranceFee: 0,
+    tenorOptions: [{ value: 12, label: "12 Bulan" }],
+    accentFrom: "from-rose-500",
+    accentTo: "to-pink-600",
+    accentRing: "ring-rose-500/30",
+    accentText: "text-rose-600",
+    accentSoft: "bg-rose-50",
+    accentSoftText: "text-rose-700",
+    accentBorder: "border-rose-200",
   },
 ];
