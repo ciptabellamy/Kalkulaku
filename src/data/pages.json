@@ -43,6 +43,12 @@
             "Minta tabel angsuran resmi dan rincian semua biaya sebelum menandatangani perjanjian. Tanyakan aturan dan biaya pelunasan dipercepat. Usahakan total cicilan tidak melebihi sekitar 30% penghasilan bersih bulanan. Hasil kalkulator ini adalah estimasi dan bisa berbeda dari angka lembaga pembiayaan."
           ]
         }
+      ],
+      "guides": [
+        {
+          "title": "Cicilan Mobil Rp200 Juta: Simulasi DP dan Tenor",
+          "href": "/panduan/cicilan-mobil-200-juta/"
+        }
       ]
     },
     {
@@ -85,6 +91,12 @@
             "Pinjam sesuai kebutuhan, tanyakan pinalti pelunasan dipercepat, dan pertimbangkan refinancing bila bunga pasar turun atau Anda menemukan penawaran yang lebih murah. Total cicilan sebaiknya tidak melebihi sekitar 30% penghasilan bersih bulanan."
           ]
         }
+      ],
+      "guides": [
+        {
+          "title": "Bunga 1% per Bulan Berapa Persen per Tahun?",
+          "href": "/panduan/bunga-1-persen-per-bulan-berapa-persen-per-tahun/"
+        }
       ]
     },
     {
@@ -126,6 +138,12 @@
           "paragraphs": [
             "Siapkan dana cadangan untuk kenaikan cicilan setelah masa fixed, usahakan cicilan tertinggi tidak melebihi sekitar 30% penghasilan bersih, dan pertimbangkan simulasi refinancing atau take over bila ada penawaran bunga yang jauh lebih rendah."
           ]
+        }
+      ],
+      "guides": [
+        {
+          "title": "Cicilan KPR Rp500 Juta: Tabel per Tenor dan Bunga",
+          "href": "/panduan/cicilan-kpr-500-juta/"
         }
       ]
     },
@@ -210,6 +228,61 @@
           "heading": "Cara memakai hasil konversi",
           "paragraphs": [
             "Saat membandingkan dua penawaran, ubah keduanya ke bunga efektif atau bandingkan total pembayarannya. Bunga yang disebut per bulan, misalnya 1% per bulan, dikalikan 12 dulu untuk mendapat angka per tahun. Hasil konversi belum memperhitungkan biaya admin, provisi, atau asuransi, jadi tetap bandingkan total biayanya. Untuk menghitung dampaknya pada pinjaman yang sudah berjalan, gunakan Simulasi Refinancing."
+          ]
+        }
+      ],
+      "guides": [
+        {
+          "title": "Bunga 1% per Bulan Berapa Persen per Tahun?",
+          "href": "/panduan/bunga-1-persen-per-bulan-berapa-persen-per-tahun/"
+        }
+      ]
+    },
+    {
+      "id": "pelunasan",
+      "path": "/kalkulator-pelunasan-dipercepat/",
+      "navLabel": "Bayar Ekstra dan Pelunasan Dipercepat",
+      "title": "Kalkulator Pelunasan Dipercepat: Hemat Bunga KPR | Kalkulaku",
+      "description": "Hitung berapa lebih cepat lunas dan berapa bunga dihemat bila Anda bayar ekstra tiap bulan atau melunasi sebagian. Cocok untuk KPR. Gratis.",
+      "h1": "Kalkulator Pelunasan Dipercepat dan Bayar Ekstra",
+      "intro": "Bayar sedikit lebih besar dari cicilan bisa memangkas tahun dari tenor dan ratusan juta bunga. Masukkan sisa pokok, sisa tenor, dan bunga untuk melihat hasilnya.",
+      "guides": [
+        {
+          "title": "Cicilan KPR Rp500 Juta: Tabel per Tenor dan Bunga",
+          "href": "/panduan/cicilan-kpr-500-juta/"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Bagaimana bayar ekstra menghemat bunga",
+          "paragraphs": [
+            "Pada pinjaman berbunga efektif, bunga dihitung dari sisa pokok. Setiap rupiah ekstra langsung mengurangi pokok, sehingga bunga bulan berikutnya lebih kecil dan porsi pokok dalam cicilan berikutnya membesar. Efeknya menumpuk, terutama di tahun-tahun awal ketika bunga masih mendominasi cicilan."
+          ]
+        },
+        {
+          "heading": "Cara memakai kalkulator",
+          "paragraphs": [
+            "Isi sisa pokok dan sisa tenor dari aplikasi atau surat tagihan bank, lalu bunga efektif per tahun. Cicilan saat ini dihitung otomatis. Isi bayar ekstra per bulan, pelunasan sebagian sekali bayar, atau keduanya. Hasilnya berupa waktu lunas yang baru, bunga yang dihemat, dan total uang yang dikeluarkan setelah pinalti."
+          ]
+        },
+        {
+          "heading": "Contoh: KPR Rp500 juta",
+          "paragraphs": [
+            "Sisa pokok Rp500 juta, sisa tenor 15 tahun, bunga efektif 9%. Cicilannya sekitar Rp5,07 juta per bulan dan total bunganya sekitar Rp412,8 juta. Bila Anda membayar ekstra Rp2 juta per bulan, pinjaman lunas dalam 8 tahun 6 bulan, lebih cepat 6 tahun 6 bulan, dan bunga yang dihemat sekitar Rp197,7 juta. Ekstra Rp500 ribu per bulan saja sudah memangkas tenor menjadi 12 tahun 6 bulan."
+          ]
+        },
+        {
+          "heading": "Pelunasan sebagian: persingkat tenor atau kecilkan cicilan",
+          "paragraphs": [
+            "Misalnya dari pinjaman yang sama Anda melunasi Rp100 juta sekarang dengan pinalti 2% (Rp2 juta). Bila cicilan tetap, pinjaman lunas dalam 10 tahun, bunga dihemat sekitar Rp205 juta, dan penghematan bersih setelah pinalti sekitar Rp203 juta.",
+            "Bila Anda memilih tenor tetap, cicilan turun sekitar Rp1,01 juta menjadi Rp4,06 juta, dengan bunga dihemat sekitar Rp82,6 juta. Memperpendek tenor menghemat bunga lebih banyak, sedangkan menurunkan cicilan memberi ruang arus kas yang lebih longgar."
+          ]
+        },
+        {
+          "heading": "Yang perlu dicek sebelum bayar ekstra",
+          "paragraphs": [
+            "Tanyakan apakah bank mengenakan pinalti pelunasan sebagian dan berapa besarnya, berapa jumlah minimum yang boleh dibayar sekaligus, serta apakah pembayaran ekstra memperpendek tenor atau hanya dicatat sebagai pembayaran di muka. Pada pinjaman berbunga flat, aturannya berbeda dan bunga yang sudah dihitung di awal sering tidak turun.",
+            "Pertimbangkan juga dana darurat dan alternatif pemakaian uang sebelum melunasi lebih cepat, lalu bandingkan dengan bunga pinjaman Anda."
           ]
         }
       ]
