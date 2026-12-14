@@ -236,3 +236,43 @@ export const buildConverterQuery = (mode: ConverterMode, rate: number, tenor: nu
   q.set("pokok", String(Math.round(principal)));
   return q;
 };
+
+/* ───────── Pelunasan dipercepat (bayar ekstra) ───────── */
+
+export interface PrepayParams {
+  balance?: number;
+  remainingMonths?: number;
+  annualRate?: number;
+  extraMonthly?: number;
+  lumpSum?: number;
+  penaltyPercent?: number;
+}
+
+export const parsePrepayParams = (search: string): PrepayParams => {
+  const p = new URLSearchParams(search);
+  const out: PrepayParams = {};
+  const balance = readInt(p, "sisa", 0, 1e13);
+  if (balance !== undefined && balance > 0) out.balance = balance;
+  const months = readInt(p, "tenor", 1, 600);
+  if (months !== undefined) out.remainingMonths = months;
+  const rate = readNumber(p, "bunga", 0, 100);
+  if (rate !== undefined) out.annualRate = rate;
+  const extra = readInt(p, "ekstra", 0, 1e12);
+  if (extra !== undefined) out.extraMonthly = extra;
+  const lump = readInt(p, "sekaligus", 0, 1e13);
+  if (lump !== undefined) out.lumpSum = lump;
+  const penalty = readNumber(p, "pinalti", 0, 100);
+  if (penalty !== undefined) out.penaltyPercent = penalty;
+  return out;
+};
+
+export const buildPrepayQuery = (s: Required<PrepayParams>): URLSearchParams => {
+  const q = new URLSearchParams();
+  q.set("sisa", String(Math.round(s.balance)));
+  q.set("tenor", String(s.remainingMonths));
+  q.set("bunga", String(s.annualRate));
+  if (s.extraMonthly > 0) q.set("ekstra", String(Math.round(s.extraMonthly)));
+  if (s.lumpSum > 0) q.set("sekaligus", String(Math.round(s.lumpSum)));
+  if (s.penaltyPercent > 0) q.set("pinalti", String(s.penaltyPercent));
+  return q;
+};
