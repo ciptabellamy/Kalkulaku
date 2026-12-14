@@ -54,12 +54,22 @@ const fallbackHtml = (page) => {
     .filter((p) => p.id !== page.id)
     .map((p) => `<li><a href="${p.path}">${esc(p.navLabel)}</a></li>`)
     .join("\n");
+  const guides = (page.guides || [])
+    .map((g) => `<li><a href="${g.href}">${esc(g.title)}</a></li>`)
+    .join("\n");
+  const guidesHtml = guides ? `<nav aria-label="Panduan terkait">
+        <h2>Panduan terkait</h2>
+        <ul>
+${guides}
+        </ul>
+      </nav>
+      ` : "";
   return `<div id="root">
     <main>
       <h1>${esc(page.h1)}</h1>
       <p>${esc(page.intro)}</p>
       ${sections}
-      <nav aria-label="Kalkulator lainnya">
+      ${guidesHtml}<nav aria-label="Kalkulator lainnya">
         <h2>Kalkulator lainnya</h2>
         <ul>
 ${links}
