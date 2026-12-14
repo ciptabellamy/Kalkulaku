@@ -24,6 +24,7 @@ import { calculateLoan } from "@/lib/calc";
 import { formatNumber, formatRupiah, formatRupiahInput, parseRupiahInput } from "@/lib/format";
 import FaqSection from "@/components/FaqSection";
 import PageContent from "@/components/PageContent";
+import PrepayCalculator from "@/components/PrepayCalculator";
 import PresetNote from "@/components/PresetNote";
 import RateConverter from "@/components/RateConverter";
 import Footer from "@/components/Footer";
@@ -186,6 +187,10 @@ function App() {
         ) : activeType === "konversi" ? (
           <div className="mt-5">
             <RateConverter config={config} />
+          </div>
+        ) : activeType === "pelunasan" ? (
+          <div className="mt-5">
+            <PrepayCalculator config={config} />
           </div>
         ) : (
         <>
