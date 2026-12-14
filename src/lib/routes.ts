@@ -15,6 +15,7 @@ export interface PageInfo {
   h1: string;
   intro: string;
   sections: PageSection[];
+  guides?: { title: string; href: string }[];
 }
 
 export const SITE_ORIGIN: string = pagesData.siteUrl;
