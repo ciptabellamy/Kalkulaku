@@ -22,6 +22,21 @@ export default function PageContent({ page, onSelect }: PageContentProps) {
         </section>
       ))}
 
+      {page.guides && page.guides.length > 0 && (
+        <nav aria-label="Panduan terkait" className="mt-8 border-t border-slate-100 pt-6">
+          <h2 className="text-base font-bold text-slate-900">Panduan terkait</h2>
+          <ul className="mt-3 space-y-2">
+            {page.guides.map((g) => (
+              <li key={g.href}>
+                <a href={g.href} className="text-sm font-semibold text-sky-600 underline-offset-2 hover:underline">
+                  {g.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+
       <nav aria-label="Kalkulator lainnya" className="mt-8 border-t border-slate-100 pt-6">
         <h2 className="text-base font-bold text-slate-900">Kalkulator lainnya</h2>
         <ul className="mt-3 flex flex-wrap gap-2.5">
