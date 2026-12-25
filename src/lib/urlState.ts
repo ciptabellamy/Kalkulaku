@@ -62,7 +62,7 @@ export const parseCalcParams = (search: string, config: TabConfig): CalcParams =
   const rate = readNumber(p, "bunga", 0, 100);
   if (rate !== undefined) out.interestRate = rate;
   const tenor = readInt(p, "tenor", 1, 1200);
-  if (tenor !== undefined && config.tenorOptions.length > 0) out.tenorMonths = nearestOption(config.tenorOptions, tenor);
+  if (tenor !== undefined && config.tenorOptions.length > 0) out.tenorMonths = config.maxTenorMonths && tenor <= config.maxTenorMonths ? tenor : nearestOption(config.tenorOptions, tenor);
   const admin = readInt(p, "admin", 0, 1e12);
   if (admin !== undefined) out.adminFee = admin;
   const insurance = readInt(p, "asuransi", 0, 1e12);

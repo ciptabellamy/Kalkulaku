@@ -26,6 +26,7 @@ export interface TabConfig {
   defaultAdminFee: number;
   defaultInsuranceFee: number;
   tenorOptions: { value: number; label: string }[];
+  maxTenorMonths?: number; // jika diisi: tenor boleh diisi sendiri (custom) sampai batas ini (bulan)
   accentFrom: string;
   accentTo: string;
   accentRing: string;
@@ -99,7 +100,13 @@ export const TAB_CONFIGS: TabConfig[] = [
       { value: 36, label: "3 Tahun (36 Bulan)" },
       { value: 48, label: "4 Tahun (48 Bulan)" },
       { value: 60, label: "5 Tahun (60 Bulan)" },
+      { value: 72, label: "6 Tahun (72 Bulan)" },
+      { value: 84, label: "7 Tahun (84 Bulan)" },
+      { value: 96, label: "8 Tahun (96 Bulan)" },
+      { value: 120, label: "10 Tahun (120 Bulan)" },
+      { value: 180, label: "15 Tahun (180 Bulan)" },
     ],
+    maxTenorMonths: 180,
     accentFrom: "from-violet-500",
     accentTo: "to-purple-600",
     accentRing: "ring-violet-500/30",

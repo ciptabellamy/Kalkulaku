@@ -50,6 +50,13 @@ function App() {
   const [downPayment, setDownPayment] = useState(initialParams.downPayment ?? config.defaultDP);
   const [interestRate, setInterestRate] = useState(initialParams.interestRate ?? config.defaultRate);
   const [tenorMonths, setTenorMonths] = useState(initialParams.tenorMonths ?? config.defaultTenorMonths);
+  const maxCustomTenor = config.maxTenorMonths ?? 0;
+  const [customTenorMode, setCustomTenorMode] = useState(
+    () => maxCustomTenor > 0 && !config.tenorOptions.some((o) => o.value === (initialParams.tenorMonths ?? config.defaultTenorMonths)),
+  );
+  const [customTenorText, setCustomTenorText] = useState(String(initialParams.tenorMonths ?? config.defaultTenorMonths));
+  const customTenorNumber = Number(customTenorText);
+  const customTenorValid = customTenorNumber >= 1 && customTenorNumber <= maxCustomTenor;
   const [adminFee, setAdminFee] = useState(initialParams.adminFee ?? config.defaultAdminFee);
   const [insuranceFee, setInsuranceFee] = useState(initialParams.insuranceFee ?? config.defaultInsuranceFee);
   const [method, setMethod] = useState<"flat" | "anuitas">(initialParams.method ?? "anuitas");
@@ -110,7 +117,7 @@ function App() {
     setDownPayment(next.defaultDP);
     setInterestRate(marketRateFor(type)?.average ?? next.defaultRate);
     setRateEdited(false);
-    setTenorMonths(next.defaultTenorMonths);
+    setTenorMonths(next.defaultTenorMonths); setCustomTenorMode(false);
     setAdminFee(next.defaultAdminFee);
     setInsuranceFee(next.defaultInsuranceFee);
     setFixedYears(next.defaultFixedYears);
@@ -329,17 +336,52 @@ function App() {
                 </div>
               )}
 
-              <Field label="Tenor / durasi pinjaman" hint="Pilih durasi">
+              <Field label="Tenor / durasi pinjaman" hint={maxCustomTenor > 0 ? "Pilih durasi atau isi sendiri" : "Pilih durasi"}>
                 <div className="relative">
                   <select
-                    value={tenorMonths}
-                    onChange={(event) => setTenorMonths(Number(event.target.value))}
+                    value={customTenorMode ? "custom" : tenorMonths}
+                    onChange={(event) => {
+                      if (event.target.value === "custom") {
+                        setCustomTenorMode(true);
+                        setCustomTenorText(String(tenorMonths));
+                      } else {
+                        setCustomTenorMode(false);
+                        setTenorMonths(Number(event.target.value));
+                      }
+                    }}
                     className="h-[52px] w-full appearance-none rounded-xl border border-slate-200 bg-slate-50 pl-4 pr-10 text-sm font-semibold text-slate-800 outline-none transition-all focus:border-sky-400 focus:bg-white focus:ring-4 focus:ring-sky-100"
                   >
                     {config.tenorOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+                    {maxCustomTenor > 0 && <option value="custom">Custom (isi sendiri)</option>}
                   </select>
                   <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 </div>
+                {customTenorMode && maxCustomTenor > 0 && (
+                  <div className="mt-2">
+                    <div className="relative">
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        value={customTenorText}
+                        onChange={(event) => {
+                          const text = event.target.value.replace(/\D/g, "").slice(0, 3);
+                          setCustomTenorText(text);
+                          const n = Number(text);
+                          if (text !== "" && n >= 1 && n <= maxCustomTenor) setTenorMonths(n);
+                        }}
+                        placeholder={`1 - ${maxCustomTenor}`}
+                        aria-label="Tenor custom dalam bulan"
+                        className="h-[52px] w-full rounded-xl border border-slate-200 bg-slate-50 pl-4 pr-20 text-sm font-semibold text-slate-800 outline-none transition-all focus:border-sky-400 focus:bg-white focus:ring-4 focus:ring-sky-100"
+                      />
+                      <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-400">bulan</span>
+                    </div>
+                    <p className="mt-1.5 text-xs leading-5 text-slate-500">
+                      {customTenorValid
+                        ? `Setara ${Math.floor(customTenorNumber / 12)} tahun${customTenorNumber % 12 ? " " + (customTenorNumber % 12) + " bulan" : ""}.`
+                        : `Isi angka 1 sampai ${maxCustomTenor} bulan (maksimum ${maxCustomTenor / 12} tahun).`}
+                    </p>
+                  </div>
+                )}
               </Field>
 
               {/* Optional Additional Fees */}
