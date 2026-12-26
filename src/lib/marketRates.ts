@@ -19,8 +19,8 @@ export interface MarketRates {
 
 // Data cadangan bila /market-rates.json gagal dimuat. Samakan dengan public/market-rates.json.
 export const FALLBACK_MARKET_RATES: MarketRates = {
-  updatedAt: "2026-11-25",
-  biRate: { value: 6.0, asOf: "2026-11-18", source: "Bank Indonesia, RDG 17-18 November 2026" },
+  updatedAt: "2026-12-27",
+  biRate: { value: 6.25, asOf: "2026-12-16", source: "Bank Indonesia, RDG 15-16 Desember 2026" },
   floatingSpread: KPR_FLOATING_SPREAD,
   rates: {
     kendaraan: { average: 10, low: 5, high: 15, basis: "efektif per tahun" },
