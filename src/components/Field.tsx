@@ -17,7 +17,7 @@ export default function Field({ label, hint, children, suffix }: FieldProps) {
       <div className="relative">
         {children}
         {suffix && (
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 flex items-center pr-3.5">
+          <div className="pointer-events-none absolute right-0 top-0 z-10 flex h-[52px] items-center pr-3.5">
             <span className="whitespace-nowrap text-sm font-semibold leading-tight text-slate-400">{suffix}</span>
           </div>
         )}
